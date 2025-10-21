@@ -153,7 +153,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "c:\\Users\\crist\\Desktop\\Cristhyan\\Projetos\\NestJs\\dreamrealm-be-1\\generated\\prisma",
+      "value": "C:\\Users\\user\\Desktop\\Work\\Outlet\\dream-realm-be\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -167,11 +167,11 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "c:\\Users\\crist\\Desktop\\Cristhyan\\Projetos\\NestJs\\dreamrealm-be-1\\prisma\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\user\\Desktop\\Work\\Outlet\\dream-realm-be\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
-    "rootEnvPath": "../../.env",
+    "rootEnvPath": null,
     "schemaEnvPath": "../../.env"
   },
   "relativePath": "../../prisma",

@@ -1,34 +1,37 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Body, Controller, HttpStatus, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { CreateAuthDto } from './dto/create-auth.dto';
-import { UpdateAuthDto } from './dto/update-auth.dto';
+import { LoginDto } from './contracts/dto/login.dto';
+import { RegisterDto } from './contracts/dto/register.dto';
+import { ApiBody, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { LoginResponse } from './contracts/dto/login-response.dto';
+import { RegisterResponse } from './contracts/dto/register-response.dto';
 
+@ApiTags("auth")
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
 
-  @Post()
-  create(@Body() createAuthDto: CreateAuthDto) {
-    return this.authService.create(createAuthDto);
+  constructor(private readonly authService: AuthService) { }
+
+
+  @ApiBody({ type: LoginDto })
+  @ApiResponse({ status: HttpStatus.OK, type: LoginResponse })
+  @Post("login")
+  login(@Body() body: LoginDto) {
+    return this.authService.login(body)
   }
 
-  @Get()
-  findAll() {
-    return this.authService.findAll();
+
+  @ApiBody({ type: RegisterDto })
+  @ApiResponse({ status: HttpStatus.OK, type: RegisterResponse })
+  @Post("register")
+  register(@Body() body: RegisterDto) {
+    return this.authService.register(body)
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.authService.findOne(+id);
-  }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateAuthDto: UpdateAuthDto) {
-    return this.authService.update(+id, updateAuthDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.authService.remove(+id);
+  @ApiResponse({ status: HttpStatus.NO_CONTENT })
+  @Post("logout")
+  logout() {
+    return this.authService.logout()
   }
 }

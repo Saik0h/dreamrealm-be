@@ -6,12 +6,14 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get()
-  findAll() {
-    return this.usersService.getAll();
+  getMany() {
+    return this.usersService.getMany();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.usersService.getOneById(id);
+  getOne(@Param('id') id: string) {
+    return this.usersService.getOneById(+id);
   }
+
+  
 }
